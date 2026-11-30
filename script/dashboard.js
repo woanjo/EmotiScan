@@ -12,6 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const analysisModalDot = document.getElementById('analysisModalDot');
     const analysisModalEmotionText = document.getElementById('analysisModalEmotionText');
 
+    // Camera Modal Elements
+    const cameraModal = document.getElementById('cameraModal');
+    const cameraStream = document.getElementById('cameraStream');
+    const btnCaptureAction = document.getElementById('btnCaptureAction');
+    const closeCameraBtn = document.getElementById('closeCameraBtn');
+
+    // Navigation Elements
     const navDashboard = document.getElementById('navDashboard');
     const navCapture = document.getElementById('navCapture');
     const navUpload = document.getElementById('navUpload');
@@ -22,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Toast notifications
     function showToast(message, type = 'normal') {
+        if (!toast) return;
         toast.textContent = message;
         toast.className = `toast show ${type}`;
 
@@ -39,15 +47,19 @@ document.addEventListener('DOMContentLoaded', () => {
             navCapture,
             navUpload,
             navHistory
-        ].forEach(btn => btn.classList.remove('active'));
+        ].forEach(btn => {
+            if (btn) btn.classList.remove('active');
+        });
 
-        activeBtn.classList.add('active');
+        if (activeBtn) activeBtn.classList.add('active');
     }
 
-    navDashboard.addEventListener('click', () => {
-        setActiveNav(navDashboard);
-        showToast('You are on the Dashboard screen.', 'success');
-    });
+    if (navDashboard) {
+        navDashboard.addEventListener('click', () => {
+            setActiveNav(navDashboard);
+            showToast('You are on the Dashboard screen.', 'success');
+        });
+    }
 
     // Camera activation
     async function openCamera() {
@@ -65,8 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     video: true
                 });
 
-            cameraStream.srcObject = mediaStreamInstance;
-            cameraModal.classList.remove('hidden');
+            if (cameraStream) cameraStream.srcObject = mediaStreamInstance;
+            if (cameraModal) cameraModal.classList.remove('hidden');
         } catch (err) {
             showToast(
                 'Unable to access camera or permission denied.',
@@ -82,41 +94,53 @@ document.addEventListener('DOMContentLoaded', () => {
             mediaStreamInstance = null;
         }
 
-        cameraStream.srcObject = null;
-        cameraModal.classList.add('hidden');
+        if (cameraStream) cameraStream.srcObject = null;
+        if (cameraModal) cameraModal.classList.add('hidden');
     }
 
-    btnCaptureAction.addEventListener('click', () => {
-        setActiveNav(navCapture);
-        openCamera();
-    });
+    if (btnCaptureAction) {
+        btnCaptureAction.addEventListener('click', () => {
+            setActiveNav(navCapture);
+            openCamera();
+        });
+    }
 
-    navCapture.addEventListener('click', () => {
-        setActiveNav(navCapture);
-        openCamera();
-    });
+    if (navCapture) {
+        navCapture.addEventListener('click', () => {
+            setActiveNav(navCapture);
+            openCamera();
+        });
+    }
 
-    closeCameraBtn.addEventListener('click', stopCamera);
+    if (closeCameraBtn) {
+        closeCameraBtn.addEventListener('click', stopCamera);
+    }
 
     // Close Analysis Result Modal
     function closeAnalysisModal() {
-        analysisModal.classList.add('hidden');
+        if (analysisModal) analysisModal.classList.add('hidden');
     }
 
-    closeAnalysisBtn.addEventListener('click', closeAnalysisModal);
+    if (closeAnalysisBtn) {
+        closeAnalysisBtn.addEventListener('click', closeAnalysisModal);
+    }
 
     // Close Modals on clicking outside or ESC key
-    analysisModal.addEventListener('click', event => {
-        if (event.target === analysisModal) {
-            closeAnalysisModal();
-        }
-    });
+    if (analysisModal) {
+        analysisModal.addEventListener('click', event => {
+            if (event.target === analysisModal) {
+                closeAnalysisModal();
+            }
+        });
+    }
 
-    cameraModal.addEventListener('click', event => {
-        if (event.target === cameraModal) {
-            stopCamera();
-        }
-    });
+    if (cameraModal) {
+        cameraModal.addEventListener('click', event => {
+            if (event.target === cameraModal) {
+                stopCamera();
+            }
+        });
+    }
 
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -168,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
             text: '#15803D'
         },
         surprise: {
-            background: rgba(250, 245, 255, 0.20),
+            background: 'rgba(250, 245, 255, 0.20)',
             dot: '#d948ec',
             outline: '#c084fc',
             text: '#a218be'
@@ -241,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Display only the three newest results
+        // Display the eight newest results
         const recentScans = scans.slice(0, 8);
 
         recentScans.forEach(scan => {
