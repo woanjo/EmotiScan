@@ -546,7 +546,7 @@ body {
 }
 
 /* Responsive Layout */
-@media (max-width: 480px) {
+@media (max-width: 550px) {
     .recent-results-grid {
         grid-template-columns: repeat(2, 136px);
         gap: 12px;

@@ -235,8 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!scans || scans.length === 0) {
             recentResultsContainer.innerHTML = `
                 <p class="recent-results-message">
-                    No recent results yet. Capture or upload a photo
-                    to see your analysis results here.
+                    No recent results yet. Capture or upload a photo to see your analysis results here.
                 </p>
             `;
             return;
