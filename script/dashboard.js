@@ -168,10 +168,10 @@ document.addEventListener('DOMContentLoaded', () => {
             text: '#15803D'
         },
         surprise: {
-            background: '#FCE7F3',
-            dot: '#EC4899',
-            outline: '#F472B6',
-            text: '#BE185D'
+            background: rgba(250, 245, 255, 0.20),
+            dot: '#d948ec',
+            outline: '#c084fc',
+            text: '#a218be'
         },
         neutral: {
             background: '#F3F4F6',
