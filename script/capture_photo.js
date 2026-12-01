@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let mediaStream = null;
     let capturedDataUrl = null;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     // ========================================
     // EMOTION CATEGORIES
@@ -93,10 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function displayEmotion(emotion) {
         if (!emotion) return;
 
-        // Emotion name in the result badge
         resultEmotionText.textContent = emotion.name;
 
-        // Dot color in the badge and in the "Analysis Complete" pill
         const badge = resultEmotionText.parentElement;
         if (badge) {
             badge.style.setProperty('--result-color', emotion.color);
@@ -107,11 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         detectedEmotionSection.style.setProperty('--result-color', emotion.color);
 
-        // Card colors: remove the old emotion class, add the new one
         emotionsConfig.forEach(item => resultCard.classList.remove(item.className));
         resultCard.classList.add(emotion.className);
 
-        // Highlight the matching pill in the legend
         document.querySelectorAll('.legend-pill').forEach(pill => {
             pill.classList.toggle('active', pill.dataset.emotion === emotion.name);
         });
@@ -136,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             webcamVideo.srcObject = mediaStream;
+            webcamVideo.classList.toggle('mirrored', isMobile);
 
             statusDot.className = 'status-dot';
             statusText.textContent = 'Camera Active';
@@ -174,6 +172,11 @@ document.addEventListener('DOMContentLoaded', () => {
         photoCanvas.width = webcamVideo.videoWidth || 640;
         photoCanvas.height = webcamVideo.videoHeight || 480;
 
+        ctx.save();
+        if (webcamVideo.classList.contains('mirrored')) {
+            ctx.translate(photoCanvas.width, 0);
+            ctx.scale(-1, 1);
+        }
         ctx.drawImage(
             webcamVideo,
             0,
@@ -181,17 +184,18 @@ document.addEventListener('DOMContentLoaded', () => {
             photoCanvas.width,
             photoCanvas.height
         );
+        ctx.restore();
 
         capturedDataUrl = photoCanvas.toDataURL('image/png');
 
         // Display the captured photo
         photoCanvas.classList.remove('hidden');
-        webcamVideo.style.display = 'none';
+        webcamVideo.classList.add('hidden');
 
-        // Update action buttons
-        btnCapture.style.display = 'none';
-        btnRetake.style.display = 'inline-flex';
-        btnAnalyze.style.display = 'inline-flex';
+        // Progressive disclosure: hide Capture, reveal Retake & Analyze
+        btnCapture.classList.add('hidden');
+        btnRetake.classList.remove('hidden');
+        btnAnalyze.classList.remove('hidden');
         btnAnalyze.disabled = false;
 
         // Update camera status
@@ -207,11 +211,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function resetToCameraPreview() {
         photoCanvas.classList.add('hidden');
-        webcamVideo.style.display = 'block';
+        webcamVideo.classList.remove('hidden');
 
-        btnCapture.style.display = 'inline-flex';
-        btnRetake.style.display = 'none';
-        btnAnalyze.style.display = 'none';
+        // Progressive disclosure: show Capture, hide Retake & Analyze
+        btnCapture.classList.remove('hidden');
+        btnRetake.classList.add('hidden');
+        btnAnalyze.classList.add('hidden');
 
         capturedDataUrl = null;
 
@@ -246,7 +251,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Show loading state
         btnAnalyze.disabled = true;
         if (analyzeSpinner) {
             analyzeSpinner.style.display = 'inline-block';

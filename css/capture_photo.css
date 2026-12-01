@@ -303,6 +303,9 @@ body {
     left: 0;
 }
 
+.camera-video.mirrored {
+    transform: scaleX(-1);
+}
 .camera-canvas.hidden {
     display: none;
 }
