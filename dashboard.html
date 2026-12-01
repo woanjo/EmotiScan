@@ -89,14 +89,14 @@
                     <div class="quick-action-card">
                         <div>
                             <div class="action-icon-wrapper" style="background: #EDE7F6;">
-                                <img src="icons/quickActions_capture.svg">
+                                <img src="icons/quickActions_capture.svg" alt="Capture Icon">
                             </div>
                             <h3 class="action-title">Capture</h3>
                             <p class="action-desc">Use your camera to capture a photo and analyze the detected emotion.</p>
                         </div>
                         <div class="action-btn-container">
                             <button class="btn-action btn-action-primary" id="btnCaptureAction" onclick="location.href='capture_photo.html'">
-                                <img src="icons/quickActionsbtn_capture.svg">
+                                <img src="icons/quickActionsbtn_capture.svg" alt="">
                                 <span>Capture Photo</span>
                             </button>
                         </div>
@@ -106,14 +106,14 @@
                     <div class="quick-action-card">
                         <div>
                             <div class="action-icon-wrapper" style="background: #FCE7F3;">
-                                <img src="icons/quickActions_upload.svg">
+                                <img src="icons/quickActions_upload.svg" alt="Upload Icon">
                             </div>
                             <h3 class="action-title">Upload</h3>
                             <p class="action-desc">Upload a photo from your device to analyze the detected emotion.</p>
                         </div>
                         <div class="action-btn-container">
                             <button class="btn-action btn-action-pink" id="btnUploadAction" onclick="location.href='upload_photo.html'">
-                                <img src="icons/quickActionsbtn_upload.svg">
+                                <img src="icons/quickActionsbtn_upload.svg" alt="">
                                 <span>Upload Photo</span>
                             </button>
                         </div>
@@ -123,14 +123,14 @@
                     <div class="quick-action-card">
                         <div>
                             <div class="action-icon-wrapper" style="background: #EDE7F6;">
-                                <img src="icons/quickActions_history.svg">
+                                <img src="icons/quickActions_history.svg" alt="History Icon">
                             </div>
                             <h3 class="action-title">History</h3>
                             <p class="action-desc">View your previous emotion recognition results and activity.</p>
                         </div>
                         <div class="action-btn-container">
                             <button class="btn-action btn-action-outline" id="btnHistoryAction" onclick="location.href='history.html'">
-                                <img src="icons/quickActionsbtn_history.svg">
+                                <img src="icons/quickActionsbtn_history.svg" alt="">
                                 <span>View History</span>
                             </button>
                         </div>
@@ -139,7 +139,7 @@
                 </div>
             </div>
 
-            <div class="section-block recent-results-section" style="padding-top: 8px;">
+            <div class="section-block recent-results-section hidden" style="padding-top: 8px;">
                 <div class="recent-results-header">
                     <h2 class="section-header">Recent Results</h2>
                 </div>
@@ -151,18 +151,6 @@
 
         </div>
     </main>
-
-    <!-- Camera Modal -->
-    <div id="cameraModal" class="camera-modal hidden">
-        <div class="camera-card">
-            <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; color: #111827;">Camera Capture</h3>
-            <video id="cameraStream" class="video-preview" autoplay playsinline></video>
-            <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                <button id="closeCameraBtn" class="btn-action btn-action-outline" style="width: auto;">Cancel</button>
-                <button id="snapPhotoBtn" class="btn-action btn-action-primary" style="width: auto;">Take Photo</button>
-            </div>
-        </div>
-    </div>
 
     <!-- Figma Analysis Result Pop-up Modal (Blurred below navbar) -->
     <div id="analysisModal" class="analysis-modal-overlay hidden">

@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const toast = document.getElementById('toast');
-    const fileInputPicker = document.getElementById('fileInputPicker');
 
     // Analysis Result Modal Elements
     const analysisModal = document.getElementById('analysisModal');
@@ -12,108 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const analysisModalDot = document.getElementById('analysisModalDot');
     const analysisModalEmotionText = document.getElementById('analysisModalEmotionText');
 
-    // Camera Modal Elements
-    const cameraModal = document.getElementById('cameraModal');
-    const cameraStream = document.getElementById('cameraStream');
-    const btnCaptureAction = document.getElementById('btnCaptureAction');
-    const closeCameraBtn = document.getElementById('closeCameraBtn');
-
-    // Navigation Elements
-    const navDashboard = document.getElementById('navDashboard');
-    const navCapture = document.getElementById('navCapture');
-    const navUpload = document.getElementById('navUpload');
-    const navHistory = document.getElementById('navHistory');
-
-    let mediaStreamInstance = null;
     let toastTimeout = null;
 
-    // Toast notifications
     function showToast(message, type = 'normal') {
         if (!toast) return;
         toast.textContent = message;
         toast.className = `toast show ${type}`;
 
         clearTimeout(toastTimeout);
-
         toastTimeout = setTimeout(() => {
             toast.classList.remove('show');
         }, 3000);
-    }
-
-    // Navigation
-    function setActiveNav(activeBtn) {
-        [
-            navDashboard,
-            navCapture,
-            navUpload,
-            navHistory
-        ].forEach(btn => {
-            if (btn) btn.classList.remove('active');
-        });
-
-        if (activeBtn) activeBtn.classList.add('active');
-    }
-
-    if (navDashboard) {
-        navDashboard.addEventListener('click', () => {
-            setActiveNav(navDashboard);
-            showToast('You are on the Dashboard screen.', 'success');
-        });
-    }
-
-    // Camera activation
-    async function openCamera() {
-        if (!navigator.mediaDevices?.getUserMedia) {
-            showToast(
-                'Camera access requires a supported browser and secure connection.',
-                'error'
-            );
-            return;
-        }
-
-        try {
-            mediaStreamInstance =
-                await navigator.mediaDevices.getUserMedia({
-                    video: true
-                });
-
-            if (cameraStream) cameraStream.srcObject = mediaStreamInstance;
-            if (cameraModal) cameraModal.classList.remove('hidden');
-        } catch (err) {
-            showToast(
-                'Unable to access camera or permission denied.',
-                'error'
-            );
-        }
-    }
-
-    // Stop camera and release resources
-    function stopCamera() {
-        if (mediaStreamInstance) {
-            mediaStreamInstance.getTracks().forEach(track => track.stop());
-            mediaStreamInstance = null;
-        }
-
-        if (cameraStream) cameraStream.srcObject = null;
-        if (cameraModal) cameraModal.classList.add('hidden');
-    }
-
-    if (btnCaptureAction) {
-        btnCaptureAction.addEventListener('click', () => {
-            setActiveNav(navCapture);
-            openCamera();
-        });
-    }
-
-    if (navCapture) {
-        navCapture.addEventListener('click', () => {
-            setActiveNav(navCapture);
-            openCamera();
-        });
-    }
-
-    if (closeCameraBtn) {
-        closeCameraBtn.addEventListener('click', stopCamera);
     }
 
     // Close Analysis Result Modal
@@ -125,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
         closeAnalysisBtn.addEventListener('click', closeAnalysisModal);
     }
 
-    // Close Modals on clicking outside or ESC key
     if (analysisModal) {
         analysisModal.addEventListener('click', event => {
             if (event.target === analysisModal) {
@@ -134,32 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (cameraModal) {
-        cameraModal.addEventListener('click', event => {
-            if (event.target === cameraModal) {
-                stopCamera();
-            }
-        });
-    }
-
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeAnalysisModal();
-            stopCamera();
         }
     });
-
-    window.addEventListener('pagehide', stopCamera);
 
     // ========================================
     // RECENT RESULTS
     // ========================================
+    const recentResultsContainer = document.getElementById('recentResultsContainer');
 
-    const recentResultsContainer = document.getElementById(
-        'recentResultsContainer'
-    );
-
-    // Emotion colors used for the result badges and modal
     const emotionStyles = {
         happy: {
             background: '#FEF3C7',
@@ -211,10 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Format the saved date and time
     function formatScanDate(dateValue) {
         const date = new Date(dateValue);
-
         if (isNaN(date.getTime())) {
             return 'Date unavailable';
         }
@@ -228,15 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Open the existing Analysis Result modal
     function openRecentResult(scan) {
         const emotion = scan.emotion || 'Neutrality';
-        const style = emotionStyles[emotion.toLowerCase()] ||
-            emotionStyles.neutrality;
+        const style = emotionStyles[emotion.toLowerCase()] || emotionStyles.neutrality;
 
         analysisModalImg.src = scan.image_url;
-        analysisModalTimestamp.textContent =
-            formatScanDate(scan.created_at);
+        analysisModalTimestamp.textContent = formatScanDate(scan.created_at);
 
         analysisModalEmotionText.textContent = emotion.toUpperCase();
         analysisModalEmotionText.style.color = style.text;
@@ -252,18 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
         analysisModal.classList.remove('hidden');
     }
 
-    // Display the result cards
     function displayRecentResults(scans) {
+        const recentSection = recentResultsContainer.closest('.recent-results-section');
+
         recentResultsContainer.innerHTML = '';
 
         if (!scans || scans.length === 0) {
-            recentResultsContainer.innerHTML = `
-                <p class="recent-results-message">
-                    No recent results yet. Capture or upload a photo to see your analysis results here.
-                </p>
-            `;
+            if (recentSection) recentSection.classList.add('hidden');
             return;
         }
+
+        if (recentSection) recentSection.classList.remove('hidden');
 
         // Display the eight newest results
         const recentScans = scans.slice(0, 8);
@@ -272,11 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const emotion = (scan.emotion || 'neutral').toLowerCase();
             const style = emotionStyles[emotion] || emotionStyles.neutral;
 
-            // Create result card
             const card = document.createElement('div');
             card.className = 'result-card';
-
-            // Apply emotion-based outline
             card.style.borderColor = style.outline;
 
             const image = document.createElement('img');
@@ -291,10 +174,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const badge = document.createElement('span');
             badge.className = 'emotion-badge';
             badge.textContent = emotion.toUpperCase();
-
             badge.style.backgroundColor = style.background;
             badge.style.color = style.text;
-
             badge.setAttribute('data-badge-bg', style.background);
             badge.setAttribute('data-dot-color', style.dot);
             badge.setAttribute('data-outline', style.outline);
@@ -309,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
             card.appendChild(image);
             card.appendChild(details);
 
-            // Open the matching result in the modal
             card.addEventListener('click', () => {
                 openRecentResult(scan);
             });
@@ -318,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Fetch the logged-in user's saved results
     async function loadRecentResults() {
         try {
             const response = await fetch('/api/history', {
@@ -336,12 +215,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const scans = await response.json();
-
             displayRecentResults(scans);
-
         } catch (error) {
             console.error('Recent Results Error:', error);
-
+            const recentSection = recentResultsContainer.closest('.recent-results-section');
+            if (recentSection) recentSection.classList.remove('hidden');
             recentResultsContainer.innerHTML = `
                 <p class="recent-results-message">
                     Unable to load recent results. Please refresh the page.
@@ -350,7 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Load the user's profile and recent results
     verifySessionAndHeader();
     loadRecentResults();
 
