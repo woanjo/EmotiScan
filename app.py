@@ -1,33 +1,37 @@
+import base64
+import hashlib
+import hmac
+import io
+import json
 import os
+import re
+import secrets
+import tempfile
 import time
+import urllib.error
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from functools import wraps
+from pathlib import Path
 
 os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
-from flask import Flask, jsonify, request, send_from_directory, Response, session
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import func
 from dotenv import load_dotenv
-from pathlib import Path
-from datetime import datetime, timezone, date, timedelta
-from functools import wraps
-from werkzeug.utils import secure_filename
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import Flask, Response, jsonify, request, send_from_directory, session
+from flask_sqlalchemy import SQLAlchemy
 from PIL import Image, ImageOps
-import numpy as np
+from sqlalchemy import func, text
+from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.utils import secure_filename
 import cv2
+import numpy as np
 import keras
-import tempfile
-import json
-import io
-import re
-import hashlib
-import hmac
-import secrets
-import urllib.request
-import urllib.error
 
-# Load DATABASE_URL and SECRET_KEY from the .env file
+# Load environment variables from .env before reading keys
 load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+CONFIDENCE_LOCK_THRESHOLD = 0.65
 
 # Initialize Flask
 app = Flask(__name__)
@@ -109,6 +113,7 @@ class Scan(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
     emotion = db.Column(db.String(20), nullable=False)
     score = db.Column(db.Float, nullable=False)
+    reflection = db.Column(db.Text, nullable=True)
     image = db.Column(db.LargeBinary, nullable=False)   # JPEG thumbnail
     created_at = db.Column(
         db.DateTime(timezone=True),
@@ -121,6 +126,7 @@ class Scan(db.Model):
             "id": self.id,
             "emotion": self.emotion,
             "score": self.score,
+            "reflection": self.reflection or "",
             "created_at": self.created_at.isoformat(),
             "image_url": f"/api/scans/{self.id}/image",
         }
@@ -146,9 +152,13 @@ class PasswordReset(db.Model):
     token_expires_at = db.Column(db.DateTime(timezone=True), nullable=True)
 
 
-# Create the tables in Neon if they do not exist yet.
+# Create tables in Neon if missing and safely ensure the reflection column exists.
 with app.app_context():
     db.create_all()
+    db.session.execute(
+        text("ALTER TABLE scans ADD COLUMN IF NOT EXISTS reflection TEXT;")
+    )
+    db.session.commit()
 
 # ==========================================================
 # OUR OWN EMOTION MODEL (trained in Google Colab)
@@ -208,6 +218,25 @@ def load_emotion_model():
 # Load once when the server starts (not on every request).
 emotion_model, CLASS_NAMES, IMG_SIZE = load_emotion_model()
 
+# Re-balance disgust (2.25x training weight) vs angry (1.12x)
+CLASS_BIAS = np.array(
+    [
+        1.15 if c == "angry" else (0.55 if c == "disgust" else 1.0)
+        for c in CLASS_NAMES
+    ],
+    dtype="float32",
+)
+
+FALLBACK_REFLECTIONS = {
+    "happy": "Your relaxed eyes and upward smile reflect a warm, positive mood.",
+    "angry": "Tension around the brows and jaw suggests frustration—taking a slow breath can help reset.",
+    "disgust": "A wrinkled nose bridge and raised upper lip point to strong distaste or discomfort.",
+    "fear": "Widened eyes and raised brows signal alertness or unease—pause and ground yourself.",
+    "neutral": "Calm, balanced facial features show a steady and composed state.",
+    "sad": "Softened eyelids and downturned corners suggest heaviness or low energy right now.",
+    "surprise": "Raised eyebrows and an open expression reflect a sudden, unexpected reaction.",
+}
+
 
 def read_photo_as_bgr(path):
     """Open the photo, fix phone rotation, and shrink very large photos."""
@@ -250,14 +279,122 @@ def crop_face(bgr):
 
 
 def predict_emotion(face_bgr):
-    """Return the model's probability (0 to 1) for every emotion."""
+    """Return the model's calibrated probability (0 to 1) for every emotion."""
     rgb = cv2.cvtColor(face_bgr, cv2.COLOR_BGR2RGB)
     rgb = cv2.resize(rgb, (IMG_SIZE, IMG_SIZE), interpolation=cv2.INTER_LINEAR)
     face = rgb.astype("float32")
 
     # Average the prediction of the face and its mirror image (more stable).
     batch = np.stack([face, face[:, ::-1, :]])
-    return emotion_model.predict(batch, verbose=0).mean(axis=0)
+    probs = emotion_model.predict(batch, verbose=0).mean(axis=0)
+    probs = probs * CLASS_BIAS
+    return probs / probs.sum()
+
+
+def verify_and_reflect_with_ai(face_bgr, local_emotion, top_prob):
+    """Lock confident local predictions; use Gemini Vision as tie-breaker on uncertain scans."""
+    fallback_text = FALLBACK_REFLECTIONS.get(
+        local_emotion, FALLBACK_REFLECTIONS["neutral"]
+    )
+    is_locked = top_prob >= CONFIDENCE_LOCK_THRESHOLD
+
+    if not GEMINI_API_KEY:
+        return local_emotion, fallback_text
+
+    ok, buffer = cv2.imencode(
+        ".jpg", face_bgr, [int(cv2.IMWRITE_JPEG_QUALITY), 85]
+    )
+    if not ok:
+        return local_emotion, fallback_text
+
+    img_b64 = base64.b64encode(buffer.tobytes()).decode("utf-8")
+
+    if is_locked:
+        prompt = (
+            f"The user's facial expression has been confirmed as '{local_emotion}'. "
+            f"Inspect the cropped face and write a warm, supportive 1-to-2 sentence reflection "
+            f"describing the visible facial cue and a brief encouraging takeaway. "
+            f"Keep the emotion strictly as '{local_emotion}'. "
+            f"Do NOT mention percentages, scores, probabilities, or AI models."
+        )
+        allowed_emotions = [local_emotion]
+    else:
+        prompt = (
+            f"Our primary vision model predicted '{local_emotion}' with low certainty. "
+            f"Inspect the cropped face in the image and verify the true facial expression. "
+            f"Choose the single best label strictly from: angry, disgust, fear, happy, neutral, sad, surprise. "
+            f"Then write a warm, supportive 1-to-2 sentence reflection describing the visible facial cue "
+            f"and a brief encouraging takeaway. "
+            f"Do NOT mention percentages, scores, probabilities, or AI models."
+        )
+        allowed_emotions = [
+            "angry",
+            "disgust",
+            "fear",
+            "happy",
+            "neutral",
+            "sad",
+            "surprise",
+        ]
+
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": prompt},
+                    {
+                        "inline_data": {
+                            "mime_type": "image/jpeg",
+                            "data": img_b64,
+                        }
+                    },
+                ]
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+                "type": "OBJECT",
+                "properties": {
+                    "emotion": {"type": "STRING", "enum": allowed_emotions},
+                    "reflection": {"type": "STRING"},
+                },
+                "required": ["emotion", "reflection"],
+            },
+        },
+    }
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY,
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            raw_text = body["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw_text)
+
+            verified_emotion = str(
+                parsed.get("emotion", local_emotion)
+            ).strip().lower()
+            if is_locked or verified_emotion not in CLASS_NAMES:
+                verified_emotion = local_emotion
+
+            reflection = str(parsed.get("reflection", "")).strip() or (
+                FALLBACK_REFLECTIONS.get(verified_emotion, fallback_text)
+            )
+            return verified_emotion, reflection
+    except Exception as exc:
+        print(f"AI verification fallback triggered: {exc}")
+        return local_emotion, fallback_text
 
 
 # ==========================================================
@@ -901,29 +1038,34 @@ def analyze_emotion():
             image.save(temp_path)
 
         # 1. Read the photo, 2. find and crop the face,
-        # 3. let OUR model predict the emotion.
+        # 3. let OUR model predict the emotion, 4. verify & reflect via Vision AI.
         photo = read_photo_as_bgr(temp_path)
         face = crop_face(photo)
         probabilities = predict_emotion(face)
 
-        # Pick the emotion with the highest probability.
         best_index = int(np.argmax(probabilities))
-        dominant_emotion = CLASS_NAMES[best_index]
-        emotion_score = round(float(probabilities[best_index]) * 100, 2)
+        local_emotion = CLASS_NAMES[best_index]
+        top_prob = float(probabilities[best_index])
+
+        dominant_emotion, reflection = verify_and_reflect_with_ai(
+            face, local_emotion, top_prob
+        )
+        emotion_score = round(top_prob * 100, 2)
 
         all_scores = {
             name: round(float(p) * 100, 2)
             for name, p in zip(CLASS_NAMES, probabilities)
         }
 
-        print("EMOTISCAN EMOTION SCORES:", all_scores)
-        print("EMOTISCAN DETECTED EMOTION:", dominant_emotion)
+        print("EMOTISCAN LOCAL EMOTION:", local_emotion, f"({emotion_score}%)")
+        print("EMOTISCAN VERIFIED EMOTION:", dominant_emotion)
 
         # Save the result and a small copy of the photo for this user.
         scan = Scan(
             user_id=session["user_id"],
             emotion=dominant_emotion,
             score=emotion_score,
+            reflection=reflection,
             image=make_thumbnail(temp_path),
         )
         db.session.add(scan)
@@ -933,6 +1075,7 @@ def analyze_emotion():
             "success": True,
             "id": scan.id,
             "emotion": dominant_emotion,
+            "reflection": reflection,
             "score": emotion_score,
             "scores": all_scores,
             "message": "Facial expression analyzed successfully."

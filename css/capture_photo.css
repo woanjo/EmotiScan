@@ -699,6 +699,21 @@ body {
     text-transform: uppercase;
 }
 
+.result-reflection-text {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: -4px;
+    background: var(--emotion-soft, #fff8eb);
+    border: 1px solid var(--emotion-border, #ffd58c);
+    border-radius: 10px;
+    color: #36313a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+}
+
 .result-upload-btn {
     width: auto;
     min-width: 179px;

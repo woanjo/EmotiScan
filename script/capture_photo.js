@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const detectedEmotionSection = document.getElementById('detectedEmotionSection');
     const resultPhoto = document.getElementById('resultPhoto');
     const resultEmotionText = document.getElementById('resultEmotionText');
+    const resultReflectionText = document.getElementById('resultReflectionText');
     const resultCard = document.querySelector('.result-box-card');
     const toast = document.getElementById('toast');
 
@@ -91,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // DISPLAY RESULT
     // ========================================
 
-    function displayEmotion(emotion) {
+    function displayEmotion(emotion, reflection = '') {
         if (!emotion) return;
 
         resultEmotionText.textContent = emotion.name;
@@ -108,6 +109,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         emotionsConfig.forEach(item => resultCard.classList.remove(item.className));
         resultCard.classList.add(emotion.className);
+
+        if (resultReflectionText) {
+            resultReflectionText.textContent = reflection || '';
+            resultReflectionText.classList.toggle('hidden', !reflection);
+        }
 
         document.querySelectorAll('.legend-pill').forEach(pill => {
             pill.classList.toggle('active', pill.dataset.emotion === emotion.name);
@@ -220,6 +226,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         capturedDataUrl = null;
 
+        if (resultReflectionText) {
+            resultReflectionText.textContent = '';
+            resultReflectionText.classList.add('hidden');
+        }
+
         // Reset analysis button
         btnAnalyze.disabled = false;
         if (analyzeSpinner) {
@@ -304,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
             resultPhoto.src = capturedDataUrl;
 
             const detected = emotionsConfig.find(item => item.name === detectedName);
-            displayEmotion(detected);
+            displayEmotion(detected, data.reflection || '');
 
             detectedEmotionSection.classList.remove('hidden');
             detectedEmotionSection.scrollIntoView({ behavior: 'smooth' });
