@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="emotiScan_logo.png" type="image/png">
-    <title>EmotiScan | Upload Photo</title>
+    <title>EmotiScan | Capture Photo</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- External CSS -->
-    <link rel="stylesheet" href="css/upload_photo.css">
+    <link rel="stylesheet" href="css/capture_photo.css">
 </head>
 <body>
 
@@ -25,20 +25,20 @@
 
             <!-- Navigation Links -->
             <nav class="nav-links" aria-label="Main navigation">
-                <button class="nav-item" id="navDashboard" title="Dashboard" aria-label="Dashboard" onclick="location.href='dashboard.html'">
+                <button type="button" class="nav-item" id="navDashboard" title="Dashboard" aria-label="Dashboard" onclick="location.href='dashboard.html'">
                     <span class="nav-icon icon-dashboard"></span>
                     <span>Dashboard</span>
                 </button>
-                <button class="nav-item" id="navCapture" title="Capture" aria-label="Capture" onclick="location.href='capture_photo.html'">
+                <!-- Capture is active -->
+                <button type="button" class="nav-item active" id="navCapture" title="Capture" aria-label="Capture" onclick="location.href='capture_photo.html'" aria-current="page">
                     <span class="nav-icon icon-capture"></span>
                     <span>Capture</span>
                 </button>
-                <!-- Upload is active -->
-                <button class="nav-item active" id="navUpload" title="Upload" aria-label="Upload" onclick="location.href='upload_photo.html'" aria-current="page">
+                <button type="button" class="nav-item" id="navUpload" title="Upload" aria-label="Upload" onclick="location.href='upload_photo.html'">
                     <span class="nav-icon icon-upload"></span>
                     <span>Upload</span>
                 </button>
-                <button class="nav-item" id="navHistory" title="History" aria-label="History" onclick="location.href='history.html'">
+                <button type="button" class="nav-item" id="navHistory" title="History" aria-label="History" onclick="location.href='history.html'">
                     <span class="nav-icon icon-history"></span>
                     <span>History</span>
                 </button>
@@ -52,119 +52,67 @@
         </div>
     </header>
 
-    <!-- Main Workspace -->
+    <!-- Main Workspace Page -->
     <main class="page-container">
         <div class="content-wrapper">
 
-            <!-- Primary Upload Card -->
+            <!-- Primary Capture Card -->
             <div class="main-card">
 
-                <!-- Card Header -->
                 <div class="card-header-block">
-                    <div class="pill-badge">
-                        <img src="icons/upload_photo_analyze_label.svg" alt="" class="pill-icon" />
-                        <span class="pill-text">Emotion Recognition</span>
-                    </div>
-
-                    <h1 class="card-title">Upload Photo</h1>
+                    <h1 class="card-title">Live Facial Scan</h1>
 
                     <p class="card-description">
-                        Upload a photo from your device to analyze the detected emotion.
+                        Look directly at the camera in good lighting.
                     </p>
                 </div>
 
-                <!-- Upload Dropzone -->
-                <div class="upload-dropzone" id="dropzone">
-
-                    <input
-                        type="file"
-                        id="fileInput"
-                        accept="image/jpeg, image/png, image/webp"
-                    >
-
-                    <!-- Default Upload Content -->
-                    <div
-                        id="uploadDefaultContent"
-                        style="display: flex; flex-direction: column; align-items: center;"
-                    >
-                        <div class="upload-icon-circle">
-                            <img src="icons/upload_photo_uploadbtn.svg" alt="">
-                        </div>
-
-                        <div class="upload-title">
-                            Drag and drop portrait photo
-                        </div>
-
-                        <div class="upload-subtext">
-                            Drag and drop your photo here, or browse files from your device.
-                        </div>
-
-                        <div class="support-pill">
-                            Supports high-resolution JPEG, JPG, PNG or WEBP (up to 10MB)
-                        </div>
-
-                        <button
-                            class="upload-btn-inner"
-                            id="btnSelectFile"
-                            type="button"
-                        >
-                            <img src="icons/upload_photo_upload.svg" alt="" class="upload_file_icon" />
-                            <span>Upload Photo</span>
-                        </button>
+                <!-- Camera Viewport -->
+                <div class="camera-wrapper">
+                    <div class="camera-status-badge" id="cameraStatusBadge">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span id="statusText">Initializing Camera...</span>
                     </div>
 
-                    <!-- Image Preview -->
-                    <div class="preview-container" id="previewContainer">
-                        <img
-                            id="previewImage"
-                            class="preview-image"
-                            src=""
-                            alt="Photo Preview"
-                        >
-                        <span id="fileInfo" class="file-info"></span>
-                    </div>
+                    <!-- Live Camera Stream -->
+                    <video
+                        id="webcamVideo"
+                        class="camera-video"
+                        autoplay
+                        playsinline
+                        muted
+                    ></video>
 
+                    <!-- Captured Photo Canvas -->
+                    <canvas
+                        id="photoCanvas"
+                        class="camera-canvas hidden"
+                    ></canvas>
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="action-bar">
+                <!-- Control Buttons -->
+                <div class="action-buttons-row">
 
-                    <button
-                        class="btn-action btn-reset"
-                        id="btnReset"
-                        type="button"
-                    >
-                        <img src="icons/upload_photo_reset_clear.svg" alt="" class="reset-icon" />
-                        <span id="clearResetLabel">Clear / Reset</span>
+                    <button type="button" class="btn btn-capture" id="btnCapture">
+                        <img src="icons/navbar_capture.svg" alt="" class="capture-icon-btn">
+                        <span id="captureBtnLabel">Capture Photo</span>
                     </button>
 
-                    <button
-                        class="btn-action btn-analyze"
-                        id="btnAnalyze"
-                        type="button"
-                    >
-                        <img
-                            src="icons/upload_photo_analyze.svg"
-                            alt=""
-                            class="analyze-icon"
-                            id="analyzeIcon"
-                        />
-
-                        <span id="analyzeSpinner" style="display: none;"></span>
-
-                        <span id="analyzeLabel">Analyze Emotion</span>
+                    <button type="button" class="btn btn-retake hidden" id="btnRetake">
+                        <img src="icons/retake_icon.svg" alt="" class="retake-icon-btn">
+                        <span>Retake Photo</span>
                     </button>
 
-                </div>
+                    <button type="button" class="btn btn-analyze hidden" id="btnAnalyze">
+                        <img src="icons/analyze_icon.svg" alt="" class="analyze-icon-btn">
+                        <span id="analyzeBtnLabel">Analyze Photo</span>
+                    </button>
 
-                <!-- Divider -->
-                <div class="card-divider">
-                    <div class="divider-line"></div>
                 </div>
 
             </div>
 
-            <!-- Detected Emotion Results -->
+            <!-- Detected Emotion Section -->
             <section class="detected-emotion-section hidden" id="detectedEmotionSection">
 
                 <div class="card-header-block">
@@ -182,7 +130,7 @@
                         <span class="legend-dot"></span> Happy
                     </div>
                     <div class="legend-pill pill-anger" data-emotion="ANGER">
-                        <span class="legend-dot"></span> Angry
+                        <span class="legend-dot"></span> Anger
                     </div>
                     <div class="legend-pill pill-disgust" data-emotion="DISGUST">
                         <span class="legend-dot"></span> Disgusted
@@ -201,13 +149,13 @@
                     </div>
                 </div>
 
-                <!-- Result Card -->
+                <!-- Analysis Result -->
                 <div class="result-box-card">
                     <div class="result-image-frame">
                         <img
                             id="resultPhoto"
                             src=""
-                            alt="Photo used for emotion analysis"
+                            alt="Captured Analysis Photo"
                             class="captured-result-img"
                         >
                     </div>
@@ -218,11 +166,13 @@
                     </div>
 
                     <p class="notice-placeholder">EMOTION DETECTED</p>
+                    <p id="resultReflectionText" class="result-reflection-text hidden"></p>
                 </div>
 
+                <!-- Capture Another Photo -->
                 <button
                     class="upload-btn-inner result-upload-btn"
-                    id="btnUploadAnother"
+                    id="btnCaptureAnother"
                     type="button"
                 >
                     <svg width="16" height="16" viewBox="0 0 24 24"
@@ -232,7 +182,7 @@
                         <path d="M8 6l1.5-3h5L16 6"></path>
                         <circle cx="12" cy="13" r="3"></circle>
                     </svg>
-                    <span>Upload Another Photo</span>
+                    <span>Capture Another Photo</span>
                 </button>
 
             </section>
@@ -244,7 +194,7 @@
     <div id="toast" class="toast">Action completed</div>
 
     <!-- External JavaScript -->
-    <script src="script/upload_photo.js"></script>
+    <script src="script/capture_photo.js"></script>
 
 </body>
 </html>
