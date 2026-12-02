@@ -1,10 +1,18 @@
 /* profile.css */
+/* Include padding/border inside width & height and clear default spacing */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* Stop horizontal page scroll */
+html,
+body {
+    overflow-x: hidden;
+}
+
+/* Full-height pink/purple gradient background and centered column layout */
 body {
     min-height: 100vh;
     background: linear-gradient(139deg, #E4C8F5 0%, #F7D2E8 50%, #FBCFE8 100%), white;
@@ -18,6 +26,7 @@ body {
 /* ==========================================================================
    Top Navigation Header 
    ========================================================================== */
+/* Sticky top bar that stays pinned while scrolling */
 .top-header {
     width: 100%;
     height: 58px;
@@ -26,25 +35,25 @@ body {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     display: flex;
     align-items: center;
-    justify-content: center; 
-    padding: 0 45px !important; 
+    justify-content: center;
+    padding: 0 45px;
     position: sticky;
     top: 0;
     z-index: 2000;
     flex-shrink: 0;
-    box-sizing: border-box;
 }
 
+/* Flex row spacing logo, nav links, and user pill */
 .top-header-inner {
     width: 100%;
-    max-width: 100% !important; 
+    max-width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between; 
+    justify-content: space-between;
     gap: 20px;
-    box-sizing: border-box;
 }
 
+/* Brand logo link box */
 .logo-box {
     display: flex;
     align-items: center;
@@ -54,19 +63,23 @@ body {
     width: 180px;
 }
 
+/* Brand logo image sizing */
 .header-logo {
-    height: 75px; 
-    width: auto;  
+    height: 75px;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
     display: block;
 }
 
+/* Container for navigation buttons */
 .nav-links {
     display: flex;
     align-items: center;
     gap: 40px;
 }
 
+/* Single nav button styling */
 .nav-item {
     display: inline-flex;
     align-items: center;
@@ -84,69 +97,79 @@ body {
     border-bottom: 2px solid transparent;
     cursor: pointer;
     white-space: nowrap;
-    box-sizing: border-box;
 }
 
+/* Masked icon base so background-color controls icon tint */
 .nav-icon {
-    width: 20px !important;
-    height: 20px !important;
+    width: 20px;
+    height: 20px;
     display: inline-block;
     flex-shrink: 0;
     background-color: #4C444F;
-    
+
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
-    
+
     -webkit-mask-size: contain;
     mask-size: contain;
-    
+
     transition: background-color 0.2s ease;
 }
 
+/* Dashboard nav icon mask */
 .icon-dashboard {
     -webkit-mask-image: url('../icons/navbar_dashboard.svg');
     mask-image: url('../icons/navbar_dashboard.svg');
 }
 
+/* Capture nav icon mask */
 .icon-capture {
     -webkit-mask-image: url('../icons/navbar_capture.svg');
     mask-image: url('../icons/navbar_capture.svg');
 }
 
+/* Upload nav icon mask */
 .icon-upload {
     -webkit-mask-image: url('../icons/navbar_upload.svg');
     mask-image: url('../icons/navbar_upload.svg');
 }
 
+/* History nav icon mask */
 .icon-history {
     -webkit-mask-image: url('../icons/navbar_history.svg');
     mask-image: url('../icons/navbar_history.svg');
 }
 
+/* Hover text color for nav items */
 .nav-item:hover {
     color: #794A98;
 }
 
+/* Hover icon tint for nav items */
 .nav-item:hover .nav-icon {
     background-color: #794A98;
 }
 
+/* Slight press-down feedback on click */
 .nav-item:active {
     transform: scale(0.96);
 }
 
+/* Active tab text and bottom border highlight */
 .nav-item.active {
     color: #794A98;
     font-weight: 600;
     border-bottom-color: #794A98;
 }
 
+/* Active tab icon tint */
 .nav-item.active .nav-icon {
     background-color: #794A98;
 }
 
+/* User pill in the top-right header */
 .user-profile-badge {
     display: flex;
     align-items: center;
@@ -154,40 +177,44 @@ body {
     padding: 4px 16px 4px 4px;
     background: #FAF5F8;
     border-radius: 9999px;
-    outline: 1.5px solid #D8B4FE; 
+    outline: 1.5px solid #D8B4FE;
     flex-shrink: 0;
     width: auto;
-    box-sizing: border-box;
     transition: transform 0.15s ease, background-color 0.2s ease;
 }
 
+/* User pill hover background */
 .user-profile-badge:hover {
     background: #F3E8FF;
 }
 
+/* User pill press feedback */
 .user-profile-badge:active {
     transform: scale(0.96);
 }
 
+/* Small circular avatar in header */
 .user-avatar {
     width: 36px;
     height: 36px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #794A98; 
+    border: 2px solid #794A98;
 }
 
+/* User name label in header */
 .user-name {
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 600;
-    color: #794A98; 
+    color: #794A98;
     white-space: nowrap;
 }
 
 /* ==========================================================================
    Main Content
    ========================================================================== */
+/* Centers the page container with outer padding */
 .main-content {
     align-self: stretch;
     padding: 56px 16px;
@@ -197,6 +224,7 @@ body {
     width: 100%;
 }
 
+/* Main column capped at 880px */
 .content-container {
     width: 100%;
     max-width: 880px;
@@ -207,6 +235,7 @@ body {
     display: flex;
 }
 
+/* Title + subtitle wrapper */
 .page-header-section {
     align-self: stretch;
     padding-bottom: 8px;
@@ -216,6 +245,7 @@ body {
     display: flex;
 }
 
+/* Gradient-filled page title */
 .page-title {
     font-family: 'Poppins', sans-serif;
     font-size: 36px;
@@ -228,6 +258,7 @@ body {
     background-clip: text;
 }
 
+/* Subtitle under page title */
 .page-subtitle {
     color: #7D7480;
     font-size: 13px;
@@ -236,6 +267,7 @@ body {
     line-height: 20px;
 }
 
+/* Top card with avatar, name, join date, and action buttons */
 .profile-card {
     align-self: stretch;
     padding: 32px;
@@ -250,6 +282,7 @@ body {
     box-shadow: 0px 2px 6px -1px rgba(47, 53, 66, 0.04), 0px 4px 20px -2px rgba(196, 144, 228, 0.12);
 }
 
+/* Avatar + user info group on the left of profile card */
 .profile-left-info {
     justify-content: flex-start;
     align-items: center;
@@ -257,12 +290,15 @@ body {
     display: flex;
 }
 
+/* Anchor for avatar circle and upload badge */
 .avatar-container {
     position: relative;
     width: 112px;
     height: 112px;
+    flex-shrink: 0;
 }
 
+/* Circular profile picture frame */
 .avatar-wrapper {
     width: 112px;
     height: 112px;
@@ -277,12 +313,14 @@ body {
     align-items: center;
 }
 
+/* Keeps avatar image cropped cleanly inside circle */
 .avatar-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+/* Bottom-right badge button to pick a new avatar */
 .avatar-badge-icon {
     width: 32px;
     height: 32px;
@@ -300,26 +338,32 @@ body {
     cursor: pointer;
 }
 
+/* Name + join date stack */
 .profile-text-info {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
 
+/* User's full name on the profile card */
 .profile-display-name {
     color: #161C28;
     font-size: 24px;
     font-family: 'Outfit', sans-serif;
     font-weight: 600;
     line-height: 32px;
+    overflow-wrap: anywhere;
 }
 
+/* Row for member-since icon and date */
 .member-since-row {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
+/* Member-since text */
 .member-since-text {
     color: #4C444F;
     font-size: 13px;
@@ -328,12 +372,15 @@ body {
     line-height: 20px;
 }
 
+/* Group for Change Password and Edit Profile buttons */
 .profile-action-buttons {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
+/* Outlined pill button */
 .btn-secondary {
     padding: 10px 16px;
     background: white;
@@ -348,14 +395,17 @@ body {
     transition: background 0.2s, transform 0.1s;
 }
 
+/* Secondary button hover tint */
 .btn-secondary:hover {
     background: #FAF6FF;
 }
 
+/* Secondary button press feedback */
 .btn-secondary:active {
     transform: scale(0.97);
 }
 
+/* Secondary button label */
 .btn-secondary span {
     color: #4C444F;
     font-size: 12px;
@@ -365,6 +415,7 @@ body {
     letter-spacing: 0.24px;
 }
 
+/* Main purple pill button */
 .btn-primary {
     padding: 10px 20px;
     background: #794A98;
@@ -378,14 +429,17 @@ body {
     transition: background 0.2s, transform 0.1s;
 }
 
+/* Primary button darker hover shade */
 .btn-primary:hover {
     background: #683D84;
 }
 
+/* Primary button press feedback */
 .btn-primary:active {
     transform: scale(0.97);
 }
 
+/* Primary button label */
 .btn-primary span {
     color: white;
     font-size: 12px;
@@ -395,6 +449,7 @@ body {
     letter-spacing: 0.24px;
 }
 
+/* White rounded section card */
 .card-box {
     align-self: stretch;
     padding: 32px;
@@ -408,6 +463,7 @@ body {
     box-shadow: 0px 2px 6px -1px rgba(47, 53, 66, 0.04), 0px 4px 20px -2px rgba(196, 144, 228, 0.12);
 }
 
+/* Card header with bottom rule */
 .card-header-row {
     padding-bottom: 16px;
     border-bottom: 1px rgba(207, 195, 208, 0.20) solid;
@@ -416,6 +472,7 @@ body {
     gap: 2px;
 }
 
+/* Card heading */
 .card-title {
     color: #161C28;
     font-size: 20px;
@@ -424,6 +481,7 @@ body {
     line-height: 28px;
 }
 
+/* Card helper description */
 .card-desc {
     color: #7D7480;
     font-size: 13px;
@@ -432,22 +490,27 @@ body {
     line-height: 20px;
 }
 
+/* Two-column grid for account fields */
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
 
+/* Label + field stack */
 .form-field-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
 
+/* Spans both grid columns */
 .form-field-group.full-width {
     grid-column: span 2;
 }
 
+/* Field label text */
 .form-label {
     color: #4C444F;
     font-size: 12px;
@@ -457,12 +520,15 @@ body {
     letter-spacing: 0.24px;
 }
 
+/* Wrapper for left icon and right eye toggle */
 .form-input-wrapper {
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
+/* Read-only value box in Account Details */
 .form-input-display {
     width: 100%;
     padding: 10px 14px 10px 40px;
@@ -475,20 +541,24 @@ body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 400;
     line-height: 24px;
+    overflow-wrap: anywhere;
 }
 
+/* Slightly tighter gap inside the Account Session card */
 .session-box {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
+/* Session icon + title row */
 .session-header-flex {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* Soft red icon box in Session card */
 .session-icon-wrapper {
     width: 36px;
     height: 36px;
@@ -497,8 +567,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
 
+/* Tinted container around logout text and button */
 .session-action-card {
     padding: 16px;
     background: rgba(255, 218, 214, 0.20);
@@ -508,29 +580,36 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
 
+/* Red danger pill button (Logout) */
 .btn-danger {
     padding: 10px 20px;
     background: #BA1A1A;
     box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
     border-radius: 9999px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     cursor: pointer;
     border: none;
+    flex-shrink: 0;
     transition: background 0.2s, transform 0.1s;
 }
 
+/* Danger button darker hover shade */
 .btn-danger:hover {
     background: #991313;
 }
 
+/* Danger button press feedback */
 .btn-danger:active {
     transform: scale(0.97);
 }
 
+/* Danger button label */
 .btn-danger span {
     color: white;
     font-size: 14px;
@@ -538,15 +617,17 @@ body {
     font-weight: 600;
     line-height: 20px;
     letter-spacing: 0.14px;
+    white-space: nowrap;
 }
 
 /* Modal Overlay System */
+/* Dimmed backdrop below sticky header; hidden until .active is set */
 .modal-overlay {
     position: fixed;
-    top: 56px; 
+    top: 56px;
     left: 0;
-    width: 100vw;
-    height: calc(100vh - 56px); 
+    width: 100%;
+    height: calc(100dvh - 56px);
     background: rgba(0, 0, 0, 0.40);
     backdrop-filter: blur(2px);
     display: none;
@@ -554,15 +635,20 @@ body {
     align-items: center;
     z-index: 1000;
     padding: 16px;
+    overflow-y: auto;
 }
 
+/* Shows the modal when active */
 .modal-overlay.active {
     display: flex;
 }
 
+/* Modal dialog box */
 .modal-card {
     width: 100%;
     max-width: 448px;
+    max-height: 100%;
+    overflow-y: auto;
     padding: 32px;
     background: white;
     border-radius: 24px;
@@ -575,6 +661,7 @@ body {
     position: relative;
 }
 
+/* Top-right modal close button */
 .modal-close-btn {
     position: absolute;
     top: 20px;
@@ -592,22 +679,27 @@ body {
     z-index: 10;
 }
 
+/* Close button hover background */
 .modal-close-btn:hover {
     background: rgba(0, 0, 0, 0.05);
 }
 
+/* Modal header row with room for the close button */
 .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    padding-right: 28px;
 }
 
+/* Icon circle + modal title group */
 .modal-title-flex {
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
+/* Circular icon holder in modal header */
 .modal-icon-circle {
     width: 40px;
     height: 40px;
@@ -616,14 +708,17 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
 
+/* Modal form or message stack */
 .modal-body {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
+/* Input box inside modals (left-padded for leading icon) */
 .modal-input {
     width: 100%;
     padding: 12px 14px 12px 40px;
@@ -637,14 +732,17 @@ body {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* Focus outline on modal inputs */
 .modal-input:focus {
     outline: 2px solid #794A98;
 }
 
+/* Room on the right for the show/hide password eye button */
 .form-input-wrapper.has-toggle .password-input {
     padding-right: 40px;
 }
 
+/* Password show/hide toggle button */
 .toggle-password-btn {
     position: absolute;
     right: 12px;
@@ -663,32 +761,38 @@ body {
     transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
+/* Eye button hover state */
 .toggle-password-btn:hover {
     opacity: 1;
     color: #794A98;
     background: rgba(121, 74, 152, 0.08);
 }
 
+/* Eye button active state when password is visible */
 .toggle-password-btn.active {
     opacity: 1;
     color: #794A98;
 }
 
+/* Eye SVG sizing */
 .eye-svg {
     width: 18px;
     height: 18px;
     fill: currentColor;
 }
 
+/* Modal action buttons row */
 .modal-footer {
     padding-top: 8px;
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
 /* Responsive Rules */
+/* Tablet/small desktop header padding and link spacing */
 @media (max-width: 1024px) {
     .top-header {
         padding-left: 24px;
@@ -699,6 +803,7 @@ body {
     }
 }
 
+/* Mid-size screen header tweaks */
 @media (min-width: 641px) and (max-width: 900px) {
     .top-header {
         padding-left: 20px;
@@ -722,15 +827,41 @@ body {
     }
 }
 
+/* Tablet/large-phone stacking for profile card, 1-column form grid, and session card */
 @media (max-width: 768px) {
+    .main-content {
+        padding: 28px 14px;
+    }
+    .card-box,
+    .profile-card {
+        padding: 20px;
+    }
+    .page-title {
+        font-size: 28px;
+        line-height: 36px;
+    }
     .profile-card {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         gap: 20px;
+    }
+    .profile-left-info {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+    .profile-text-info {
+        align-items: center;
+        text-align: center;
+    }
+    .member-since-row {
+        justify-content: center;
     }
     .profile-action-buttons {
         width: 100%;
-        justify-content: flex-end;
+        justify-content: center;
     }
     .form-grid {
         grid-template-columns: 1fr;
@@ -738,53 +869,114 @@ body {
     .form-field-group.full-width {
         grid-column: span 1;
     }
+    .session-action-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
+/* Phone layout (<= 640px) */
 @media (max-width: 640px) {
     .top-header {
-        height: auto;
-        min-height: 56px;
-        padding: 12px 16px;
+        height: 62px;
+        padding: 0 12px;
     }
     .top-header-inner {
-        flex-wrap: wrap;
-        gap: 12px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .logo-box {
+        width: auto;
+        min-width: 0;
+        flex-shrink: 0;
     }
     .header-logo {
-        height: 34px;
-        max-width: 140px;
+        height: 30px;
+        max-width: 96px;
     }
     .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
+        order: 0;
+        width: auto;
+        flex: 1;
+        justify-content: space-around;
+        flex-wrap: nowrap;
+        gap: 2px;
     }
     .nav-item {
-        flex: 1;
-        gap: 5px;
-        font-size: 12px;
-        padding: 8px 2px;
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        padding: 6px 2px;
+        gap: 3px;
+        font-size: 10px;
+        line-height: 12px;
+    }
+    .nav-item span:not(.nav-icon) {
+        display: block;
     }
     .nav-icon {
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
     }
     .user-profile-badge {
-        padding: 4px 8px 4px 4px;
-        gap: 6px;
+        padding: 2px;
+        gap: 0;
         width: auto;
-    }
-    .user-avatar {
-        width: 30px;
-        height: 30px;
+        flex-shrink: 0;
     }
     .user-name {
-        font-size: 12px;
+        display: none;
+    }
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    .profile-left-info {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .profile-text-info {
+        align-items: center;
+        text-align: center;
+    }
+    .member-since-row {
+        justify-content: center;
+    }
+    .modal-overlay {
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100dvh;
+        z-index: 2500;
+    }
+    .modal-row-flex {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .modal-card {
+        padding: 24px 18px;
+    }
+    .toast-container {
+        left: 16px;
+        right: 16px;
+        top: auto;
+        bottom: 16px;
+    }
+    .toast {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
     }
 }
 
 /* Icon & Helper Classes */
+/* Leading icon inside input/display boxes */
 .input-icon-img {
     position: absolute;
     left: 15.5px;
@@ -794,75 +986,90 @@ body {
     opacity: 0.7;
 }
 
+/* Avatar badge icon size */
 .icon-pfp {
     width: 13.33px;
     height: 12px;
     object-fit: contain;
 }
 
+/* Member-since icon size */
 .icon-member-since {
     width: 13.5px;
     height: 15px;
     object-fit: contain;
 }
 
+/* Change password button icon size */
 .icon-change-pass {
     width: 17.25px;
     height: 9px;
     object-fit: contain;
 }
 
+/* Edit profile button icon size */
 .icon-edit-profile {
     width: 13.5px;
     height: 13.5px;
     object-fit: contain;
 }
 
+/* Session section icon size */
 .icon-session-logout {
     width: 13.33px;
     height: 16.67px;
     object-fit: contain;
 }
 
+/* Danger button icon size */
 .icon-btn-danger {
     width: 13.5px;
     height: 13.5px;
     object-fit: contain;
 }
 
+/* Edit modal icon size */
 .icon-modal-edit {
     width: 16.5px;
     height: 16.5px;
     object-fit: contain;
 }
 
+/* Password modal icon size */
 .icon-modal-pass {
     width: 21.08px;
     height: 11px;
     object-fit: contain;
 }
 
+/* Logout modal icon size */
 .icon-modal-logout {
     width: 16px;
     height: 20px;
     object-fit: contain;
 }
 
+/* Modal 'X' icon size */
 .icon-modal-close {
     width: 11.67px;
     height: 11.67px;
     object-fit: contain;
 }
 
+/* Session heading font-size override */
 .session-title-override {
     font-size: 20px;
 }
 
-.session-title-group, .session-text-group {
+/* Column flex helper for session text blocks */
+.session-title-group,
+.session-text-group {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
+/* Modal title text */
 .modal-heading-title {
     color: #161C28;
     font-size: 20px;
@@ -871,21 +1078,26 @@ body {
     line-height: 28px;
 }
 
+/* Modal subtitle text */
 .modal-heading-desc {
     color: #7D7480;
     font-size: 13px;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+/* Side-by-side input row inside modals */
 .modal-row-flex {
     display: flex;
     gap: 16px;
 }
 
+/* Equal flex child inside modal rows */
 .modal-flex-1 {
     flex: 1;
+    min-width: 0;
 }
 
+/* Password rules helper note */
 .password-hint {
     color: #7D7480;
     font-size: 11px;
@@ -895,16 +1107,19 @@ body {
     letter-spacing: 0.33px;
 }
 
+/* Reddish circle fill for logout modal icon */
 .logout-circle-override {
     background: rgba(186, 26, 26, 0.15);
 }
 
+/* Logout modal body spacing */
 .modal-logout-body {
     gap: 8px;
     display: flex;
     flex-direction: column;
 }
 
+/* Logout warning paragraph */
 .logout-text {
     color: #4C444F;
     font-size: 14px;
@@ -915,6 +1130,7 @@ body {
 /* ==========================================================================
    Custom Toast Notifications
    ========================================================================== */
+/* Fixed toast stack position */
 .toast-container {
     position: fixed;
     top: 76px;
@@ -926,6 +1142,7 @@ body {
     pointer-events: none;
 }
 
+/* Toast card base style */
 .toast {
     min-width: 280px;
     max-width: 380px;
@@ -946,11 +1163,13 @@ body {
     animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Red accent for error toasts */
 .toast.error {
     border-left-color: #BA1A1A;
     outline-color: rgba(186, 26, 26, 0.2);
 }
 
+/* Checkmark or exclamation circle in toast */
 .toast-badge {
     width: 22px;
     height: 22px;
@@ -966,15 +1185,18 @@ body {
     flex-shrink: 0;
 }
 
+/* Red badge styling on error toasts */
 .toast.error .toast-badge {
     background: rgba(255, 218, 214, 0.6);
     color: #BA1A1A;
 }
 
+/* Slide-out class when dismissing a toast */
 .toast.hide {
     animation: toastFadeOut 0.2s ease forwards;
 }
 
+/* Slide-in animation */
 @keyframes toastSlideIn {
     from {
         opacity: 0;
@@ -986,6 +1208,7 @@ body {
     }
 }
 
+/* Slide-out animation */
 @keyframes toastFadeOut {
     from {
         opacity: 1;

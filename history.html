@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="emotiScan_logo.png" type="image/png">
     <title>EmotiScan | History</title>
-    
+
     <!-- Google Fonts import for Figma typography (Outfit, Inter, Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="css/history.css">
 </head>
 <body>
@@ -21,20 +21,20 @@
                 <img class="header-logo" src="emotiScan_logo.png" alt="EmotiScan Logo" />
             </a>
 
-            <nav class="nav-links">
-                <button class="nav-item" id="navDashboard" onclick="location.href='dashboard.html'">
+            <nav class="nav-links" aria-label="Main navigation">
+                <button class="nav-item" id="navDashboard" title="Dashboard" aria-label="Dashboard" onclick="location.href='dashboard.html'">
                     <span class="nav-icon icon-dashboard"></span>
                     <span>Dashboard</span>
                 </button>
-                <button class="nav-item" id="navCapture" onclick="location.href='capture_photo.html'">
+                <button class="nav-item" id="navCapture" title="Capture" aria-label="Capture" onclick="location.href='capture_photo.html'">
                     <span class="nav-icon icon-capture"></span>
                     <span>Capture</span>
                 </button>
-                <button class="nav-item" id="navUpload" onclick="location.href='upload_photo.html'">
+                <button class="nav-item" id="navUpload" title="Upload" aria-label="Upload" onclick="location.href='upload_photo.html'">
                     <span class="nav-icon icon-upload"></span>
                     <span>Upload</span>
                 </button>
-                <button class="nav-item active" id="navHistory" onclick="location.href='history.html'">
+                <button class="nav-item active" id="navHistory" title="History" aria-label="History" onclick="location.href='history.html'" aria-current="page">
                     <span class="nav-icon icon-history"></span>
                     <span>History</span>
                 </button>
@@ -49,32 +49,32 @@
     </header>
 
     <main class="dashboard-container">
-        <div class="dashboard-inner" style="gap: 24px;">
-            
+        <div class="dashboard-inner">
+
             <!-- History Page Title Banner -->
-            <div class="page-title-group" style="display: flex; flex-direction: column; gap: 4px;">
-                <h1 class="section-header" style="font-size: 32px; line-height: 40px;">History</h1>
-                <p class="welcome-description" style="font-size: 15px;">Previous emotion recognition results across sessions.</p>
+            <div class="page-title-group">
+                <h1 class="section-header">History</h1>
+                <p class="welcome-description">Previous emotion recognition results across sessions.</p>
             </div>
 
             <!-- Action Toolbar -->
-            <div class="toolbar" style="padding: 16px; background: #F1F3FF; border-radius: 12px; border: 1px solid rgba(207, 195, 208, 0.30); display: flex; justify-content: space-between; align-items: center;">
-                <div class="select-all-wrapper" id="selectAllBtn" style="display: flex; align-items: center; gap: 16px; cursor: pointer;">
+            <div class="toolbar" id="toolbar">
+                <div class="select-all-wrapper" id="selectAllBtn">
                     <div class="checkbox" id="selectAllCheckbox"></div>
-                    <span class="select-all-text" style="color: #161C28; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif;">Select All</span>
-                    <div class="selected-counter" style="font-size: 12px; font-weight: 700; font-family: 'Inter', sans-serif;">
-                        <span class="count" id="selectedCount" style="color: #794A98;">0</span>
-                        <span class="label" style="color: #4C444F;"> items selected</span>
+                    <span class="select-all-text">Select All</span>
+                    <div class="selected-counter">
+                        <span class="count" id="selectedCount">0</span>
+                        <span class="label"> items selected</span>
                     </div>
                 </div>
-                <button class="delete-selected-btn" id="deleteSelectedBtn" style="padding: 8px 16px; opacity: 0.5; background: rgba(253, 169, 198, 0.60); border-radius: 12px; border: none; display: flex; align-items: center; gap: 8px; cursor: pointer; pointer-events: none; transition: opacity 0.2s;">
+                <button class="delete-selected-btn" id="deleteSelectedBtn">
                     <img src="icons/delete.svg" alt="Delete Icon" width="14" height="14" onerror="this.onerror=null; this.outerHTML='<svg width=&quot;12&quot; height=&quot;14&quot; viewBox=&quot;0 0 12 14&quot; fill=&quot;#7A3A53&quot;><path d=&quot;M1 3h10v10H1z&quot;/></svg>'" />
-                    <span style="color: #7A3A53; font-size: 14px; font-family: 'Inter', sans-serif; font-weight: 600;">Delete Selected</span>
+                    <span>Delete Selected</span>
                 </button>
             </div>
 
             <!-- History Grid -->
-            <div class="history-grid" id="historyGrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%;">
+            <div class="history-grid" id="historyGrid">
                 <!-- Dynamically populated via JavaScript -->
             </div>
 
@@ -84,7 +84,7 @@
     <!-- Detail Pop-up Modal -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-container" id="modalContainer" onclick="event.stopPropagation()">
-            <button class="modal-close-btn" id="modalCloseBtn">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
                 <svg width="10.5" height="10.5" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
             <div class="modal-header-text" id="modalTitle">Analysis Result</div>
@@ -92,7 +92,7 @@
                 <svg width="13.33" height="13.33" viewBox="0 0 14 14" fill="#7D7480" id="modalTimestampCircle"><circle cx="7" cy="7" r="6"/></svg>
                 <span class="modal-timestamp" id="modalTimestamp">Oct 24, 2025 • 10:42 AM</span>
             </div>
-            
+
             <div class="modal-preview-card" id="modalPreviewCard">
                 <div class="modal-image-wrapper">
                     <img id="modalImage" src="" alt="Emotion result">

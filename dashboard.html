@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="emotiScan_logo.png" type="image/png">
     <title>EmotiScan | Dashboard</title>
-    
+
     <!-- Google Fonts import for Figma typography (Outfit, Inter, Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
@@ -25,19 +25,19 @@
             <!-- Navigation Links -->
             <nav class="nav-links" aria-label="Main navigation">
                 <!-- Dashboard is active -->
-                <button class="nav-item active" id="navDashboard" onclick="location.href='dashboard.html'" aria-current="page">
+                <button class="nav-item active" id="navDashboard" title="Dashboard" aria-label="Dashboard" onclick="location.href='dashboard.html'" aria-current="page">
                     <span class="nav-icon icon-dashboard"></span>
                     <span>Dashboard</span>
                 </button>
-                <button class="nav-item" id="navCapture" onclick="location.href='capture_photo.html'">
+                <button class="nav-item" id="navCapture" title="Capture" aria-label="Capture" onclick="location.href='capture_photo.html'">
                     <span class="nav-icon icon-capture"></span>
                     <span>Capture</span>
                 </button>
-                <button class="nav-item" id="navUpload" onclick="location.href='upload_photo.html'">
+                <button class="nav-item" id="navUpload" title="Upload" aria-label="Upload" onclick="location.href='upload_photo.html'">
                     <span class="nav-icon icon-upload"></span>
                     <span>Upload</span>
                 </button>
-                <button class="nav-item" id="navHistory" onclick="location.href='history.html'">
+                <button class="nav-item" id="navHistory" title="History" aria-label="History" onclick="location.href='history.html'">
                     <span class="nav-icon icon-history"></span>
                     <span>History</span>
                 </button>
@@ -53,7 +53,7 @@
 
     <main class="dashboard-container">
         <div class="dashboard-inner">
-            
+
             <!-- Welcome Banner -->
             <div class="welcome-banner">
                 <div class="welcome-content">
@@ -68,7 +68,7 @@
                         Capture a photo or upload an existing image to analyze facial expressions and<br class="hidden-mobile"/>view the detected emotion. You can also review your previous results in History.
                     </p>
                 </div>
-                
+
                 <div class="welcome-avatar-graphic">
                     <div class="avatar-circle-illustration">
                         <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -84,7 +84,7 @@
             <div class="section-block">
                 <h2 class="section-header">Quick Actions</h2>
                 <div class="quick-actions-grid">
-                    
+
                     <!-- Quick Action 1: Capture -->
                     <div class="quick-action-card">
                         <div>
@@ -155,7 +155,7 @@
     <!-- Figma Analysis Result Pop-up Modal (Blurred below navbar) -->
     <div id="analysisModal" class="analysis-modal-overlay hidden">
         <div class="analysis-modal-card">
-            
+
             <!-- Modal Close Circle Button -->
             <button id="closeAnalysisBtn" class="analysis-close-btn" aria-label="Close modal">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -183,7 +183,7 @@
                 <div class="analysis-img-wrapper">
                     <img id="analysisModalImg" class="analysis-modal-img" src="https://placehold.co/404x505" alt="Scanned Result Face" />
                 </div>
-                
+
                 <div class="analysis-badge-section">
                     <div id="analysisModalPill" class="analysis-emotion-pill">
                         <div id="analysisModalDot" class="analysis-dot"></div>

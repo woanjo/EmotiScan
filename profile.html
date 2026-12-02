@@ -3,43 +3,54 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Responsive viewport for mobile and tablet screens -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon for browser tab -->
     <link rel="icon" href="emotiScan_logo.png" type="image/png">
     <title>EmotiScan | My Profile</title>
 
+    <!-- Google Fonts used across the profile page and modals -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Page stylesheet -->
     <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
 
-    <!-- Top Navigation Header -->
+    <!-- Sticky top navigation bar -->
     <header class="top-header">
         <div class="top-header-inner">
+            <!-- Brand logo linking to dashboard -->
             <a href="dashboard.html" class="logo-box">
                 <img class="header-logo" src="emotiScan_logo.png" alt="EmotiScan Logo" />
             </a>
 
+            <!-- Main navigation buttons -->
             <nav class="nav-links">
-                <button class="nav-item" id="navDashboard" onclick="location.href='dashboard.html'">
+                <!-- Navigate to Dashboard -->
+                <button class="nav-item" id="navDashboard" title="Dashboard" aria-label="Dashboard" onclick="location.href='dashboard.html'">
                     <span class="nav-icon icon-dashboard"></span>
                     <span>Dashboard</span>
                 </button>
-                <button class="nav-item" id="navCapture" onclick="location.href='capture_photo.html'">
+                <!-- Navigate to Capture -->
+                <button class="nav-item" id="navCapture" title="Capture" aria-label="Capture" onclick="location.href='capture_photo.html'">
                     <span class="nav-icon icon-capture"></span>
                     <span>Capture</span>
                 </button>
-                <button class="nav-item" id="navUpload" onclick="location.href='upload_photo.html'">
+                <!-- Navigate to Upload -->
+                <button class="nav-item" id="navUpload" title="Upload" aria-label="Upload" onclick="location.href='upload_photo.html'">
                     <span class="nav-icon icon-upload"></span>
                     <span>Upload</span>
                 </button>
-                <button class="nav-item" id="navHistory" onclick="location.href='history.html'">
+                <!-- Navigate to History -->
+                <button class="nav-item" id="navHistory" title="History" aria-label="History" onclick="location.href='history.html'">
                     <span class="nav-icon icon-history"></span>
                     <span>History</span>
                 </button>
             </nav>
 
+            <!-- Header user badge; clicking smooth-scrolls to top -->
             <div class="user-profile-badge" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="cursor: pointer;">
                 <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F4DAFF'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23794A98'/%3E%3Cpath d='M20 88c0-17 13-28 30-28s30 11 30 28' fill='%23794A98'/%3E%3C/svg%3E" alt="User Avatar" class="user-avatar" id="headerUserAvatar">
                 <span class="user-name" id="headerUserName"></span>
@@ -47,30 +58,32 @@
         </div>
     </header>
 
-    <!-- Main Profile Content Area -->
+    <!-- Main profile content area -->
     <div class="main-content">
         <div class="content-container">
 
-            <!-- Page Heading -->
+            <!-- Page heading and subtitle -->
             <div class="page-header-section">
                 <h1 class="page-title">My Profile</h1>
                 <p class="page-subtitle">View and manage your EmotiScan account information.</p>
             </div>
 
-            <!-- Profile Overview Card -->
+            <!-- Profile overview card: avatar, name, member date, and action buttons -->
             <div class="profile-card">
                 <div class="profile-left-info">
                     <div class="avatar-container">
+                        <!-- Circular avatar preview -->
                         <div class="avatar-wrapper">
                             <img id="profileCardAvatar" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F4DAFF'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23794A98'/%3E%3Cpath d='M20 88c0-17 13-28 30-28s30 11 30 28' fill='%23794A98'/%3E%3C/svg%3E" alt="Profile Avatar" />
                         </div>
 
-                        <!-- Hidden file input directly launching device file manager -->
+                        <!-- Hidden file picker triggered by clicking the badge label -->
                         <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" />
                         <label for="avatarFileInput" class="avatar-badge-icon" title="Change Profile Picture">
                             <img src="icons/pfp.svg" alt="PFP Icon" class="icon-pfp" />
                         </label>
                     </div>
+                    <!-- Display name and membership date -->
                     <div class="profile-text-info">
                         <div class="profile-display-name" id="profileCardName"></div>
                         <div class="member-since-row">
@@ -79,6 +92,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- Buttons to open Change Password and Edit Profile modals -->
                 <div class="profile-action-buttons">
                     <button class="btn-secondary" id="openChangePasswordBtn">
                         <img src="icons/change_pass.svg" alt="Change Password Icon" class="icon-change-pass" />
@@ -91,13 +105,14 @@
                 </div>
             </div>
 
-            <!-- Account Details Box -->
+            <!-- Read-only account details card (populated by profile.js) -->
             <div class="card-box">
                 <div class="card-header-row">
                     <h2 class="card-title">Account Details</h2>
                     <p class="card-desc">View and update your account information.</p>
                 </div>
                 <div class="form-grid">
+                    <!-- First name display -->
                     <div class="form-field-group">
                         <label class="form-label">First Name</label>
                         <div class="form-input-wrapper">
@@ -105,6 +120,7 @@
                             <img src="icons/name.svg" alt="Name Icon" class="input-icon-img" />
                         </div>
                     </div>
+                    <!-- Last name display -->
                     <div class="form-field-group">
                         <label class="form-label">Last Name</label>
                         <div class="form-input-wrapper">
@@ -112,6 +128,7 @@
                             <img src="icons/name.svg" alt="Name Icon" class="input-icon-img" />
                         </div>
                     </div>
+                    <!-- Username display -->
                     <div class="form-field-group">
                         <label class="form-label">Username</label>
                         <div class="form-input-wrapper">
@@ -119,6 +136,7 @@
                             <img src="icons/username.svg" alt="Username Icon" class="input-icon-img" />
                         </div>
                     </div>
+                    <!-- Birthdate display -->
                     <div class="form-field-group">
                         <label class="form-label">Birthdate</label>
                         <div class="form-input-wrapper">
@@ -126,6 +144,7 @@
                             <img src="icons/birthday.svg" alt="Birthday Icon" class="input-icon-img" />
                         </div>
                     </div>
+                    <!-- Email display spanning full grid width -->
                     <div class="form-field-group full-width">
                         <label class="form-label">Email</label>
                         <div class="form-input-wrapper">
@@ -136,7 +155,7 @@
                 </div>
             </div>
 
-            <!-- Account Session Box -->
+            <!-- Account session / logout card -->
             <div class="card-box session-box">
                 <div class="session-header-flex">
                     <div class="session-icon-wrapper">
@@ -151,6 +170,7 @@
                     <div class="session-text-group">
                         <span class="session-action-desc">Sign out of your account on this browser.</span>
                     </div>
+                    <!-- Opens logout confirmation modal -->
                     <button class="btn-danger" id="openLogoutModalBtn">
                         <img src="icons/logout.svg" alt="Logout Icon" class="icon-btn-danger" />
                         <span>Logout</span>
@@ -161,7 +181,7 @@
         </div>
     </div>
 
-    <!-- Edit Profile Modal Pop-up -->
+    <!-- Edit Profile modal -->
     <div class="modal-overlay" id="editProfileModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -174,12 +194,15 @@
                         <p class="modal-heading-desc">Update your personal account information.</p>
                     </div>
                 </div>
+                <!-- Close modal button -->
                 <button class="modal-close-btn" id="closeEditModalBtn" aria-label="Close modal">
                     <img src="icons/x.svg" alt="Close Icon" class="icon-modal-close" />
                 </button>
             </div>
+            <!-- Edit profile form -->
             <form id="editProfileForm" class="modal-body">
                 <div class="modal-row-flex">
+                    <!-- First name input -->
                     <div class="form-field-group modal-flex-1">
                         <label class="form-label">First Name</label>
                         <div class="form-input-wrapper">
@@ -187,6 +210,7 @@
                             <img src="icons/name.svg" alt="Name Icon" class="input-icon-img" />
                         </div>
                     </div>
+                    <!-- Last name input -->
                     <div class="form-field-group modal-flex-1">
                         <label class="form-label">Last Name</label>
                         <div class="form-input-wrapper">
@@ -195,6 +219,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- Username input -->
                 <div class="form-field-group">
                     <label class="form-label">Username</label>
                     <div class="form-input-wrapper">
@@ -202,6 +227,7 @@
                         <img src="icons/username.svg" alt="Username Icon" class="input-icon-img" />
                     </div>
                 </div>
+                <!-- Email input -->
                 <div class="form-field-group">
                     <label class="form-label">Email</label>
                     <div class="form-input-wrapper">
@@ -209,6 +235,7 @@
                         <img src="icons/email.svg" alt="Email Icon" class="input-icon-img" />
                     </div>
                 </div>
+                <!-- Birthdate input -->
                 <div class="form-field-group">
                     <label class="form-label">Birthdate</label>
                     <div class="form-input-wrapper">
@@ -216,6 +243,7 @@
                         <img src="icons/birthday.svg" alt="Birthday Icon" class="input-icon-img" />
                     </div>
                 </div>
+                <!-- Cancel and submit buttons -->
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" id="cancelEditModalBtn">Cancel</button>
                     <button type="submit" class="btn-primary">Save Changes</button>
@@ -224,7 +252,7 @@
         </div>
     </div>
 
-    <!-- Change Password Modal Pop-up -->
+    <!-- Change Password modal -->
     <div class="modal-overlay" id="changePasswordModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -237,11 +265,14 @@
                         <p class="modal-heading-desc">Update your password to keep your account secure.</p>
                     </div>
                 </div>
+                <!-- Close modal button -->
                 <button class="modal-close-btn" id="closePasswordModalBtn" aria-label="Close modal">
                     <img src="icons/x.svg" alt="Close Icon" class="icon-modal-close" />
                 </button>
             </div>
+            <!-- Change password form -->
             <form id="changePasswordForm" class="modal-body">
+                <!-- Current password field with visibility toggle -->
                 <div class="form-field-group">
                     <label class="form-label">Current Password</label>
                     <div class="form-input-wrapper has-toggle">
@@ -254,6 +285,7 @@
                         </button>
                     </div>
                 </div>
+                <!-- New password field with strength hint and visibility toggle -->
                 <div class="form-field-group">
                     <label class="form-label">New Password</label>
                     <div class="form-input-wrapper has-toggle">
@@ -267,6 +299,7 @@
                     </div>
                     <span class="password-hint">Must be 8+ characters with uppercase, lowercase, a number, and a special character.</span>
                 </div>
+                <!-- Confirm new password field with visibility toggle -->
                 <div class="form-field-group">
                     <label class="form-label">Confirm New Password</label>
                     <div class="form-input-wrapper has-toggle">
@@ -279,6 +312,7 @@
                         </button>
                     </div>
                 </div>
+                <!-- Cancel and submit buttons -->
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" id="cancelPasswordModalBtn">Cancel</button>
                     <button type="submit" class="btn-primary">Update Password</button>
@@ -287,7 +321,7 @@
         </div>
     </div>
 
-    <!-- Logout Confirmation Modal Pop-up -->
+    <!-- Logout confirmation modal -->
     <div class="modal-overlay" id="logoutModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -300,6 +334,7 @@
                         <p class="modal-heading-desc">Are you sure you want to log out of EmotiScan?</p>
                     </div>
                 </div>
+                <!-- Close modal button -->
                 <button class="modal-close-btn" id="closeLogoutModalBtn" aria-label="Close modal">
                     <img src="icons/x.svg" alt="Close Icon" class="icon-modal-close" />
                 </button>
@@ -309,6 +344,7 @@
                     You will be returned to the login screen and will need to log in again to access your account details and history.
                 </p>
             </div>
+            <!-- Cancel and confirm logout buttons -->
             <div class="modal-footer">
                 <button type="button" class="btn-secondary" id="cancelLogoutModalBtn">Cancel</button>
                 <button type="button" class="btn-danger" id="confirmLogoutBtn">Log Out</button>
@@ -316,7 +352,7 @@
         </div>
     </div>
 
-    <!-- External JavaScript -->
+    <!-- Profile page script -->
     <script src="script/profile.js"></script>
 </body>
 </html>

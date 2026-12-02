@@ -1,11 +1,14 @@
+// Modal elements
 const editModal = document.getElementById('editProfileModal');
 const passwordModal = document.getElementById('changePasswordModal');
 const logoutModal = document.getElementById('logoutModal');
 
+// Buttons that open each modal
 const openEditBtn = document.getElementById('openEditProfileBtn');
 const openPasswordBtn = document.getElementById('openChangePasswordBtn');
 const openLogoutBtn = document.getElementById('openLogoutModalBtn');
 
+// Close, cancel, and confirm buttons inside modals
 const closeEditBtn = document.getElementById('closeEditModalBtn');
 const cancelEditBtn = document.getElementById('cancelEditModalBtn');
 const closePasswordBtn = document.getElementById('closePasswordModalBtn');
@@ -14,6 +17,7 @@ const closeLogoutBtn = document.getElementById('closeLogoutModalBtn');
 const cancelLogoutBtn = document.getElementById('cancelLogoutModalBtn');
 const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
 
+// Read-only text fields and header/card labels
 const dispFirstName = document.getElementById('dispFirstName');
 const dispLastName = document.getElementById('dispLastName');
 const dispUsername = document.getElementById('dispUsername');
@@ -23,19 +27,24 @@ const profileCardName = document.getElementById('profileCardName');
 const headerUserName = document.getElementById('headerUserName');
 const memberSinceText = document.getElementById('memberSinceText');
 
+// Edit profile modal inputs
 const inputFirstName = document.getElementById('inputFirstName');
 const inputLastName = document.getElementById('inputLastName');
 const inputUsername = document.getElementById('inputUsername');
 const inputEmail = document.getElementById('inputEmail');
 const inputBirthdate = document.getElementById('inputBirthdate');
 
+// Avatar file input and avatar images
 const avatarFileInput = document.getElementById('avatarFileInput');
 const profileCardAvatar = document.getElementById('profileCardAvatar');
 const headerUserAvatar = document.getElementById('headerUserAvatar');
 
+// Holds the loaded user record
 let currentUser = null;
 
+// Creates and auto-removes a toast notification ('success' or 'error')
 function showToast(message, type = 'success') {
+    // Reuse existing toast container or create one on first toast
     let container = document.querySelector('.toast-container');
     if (!container) {
         container = document.createElement('div');
@@ -43,6 +52,7 @@ function showToast(message, type = 'success') {
         document.body.appendChild(container);
     }
 
+    // Build toast element with status badge and message
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     toast.innerHTML = `
@@ -51,12 +61,14 @@ function showToast(message, type = 'success') {
     `;
     container.appendChild(toast);
 
+    // Slide out and remove after 3.2 seconds
     setTimeout(() => {
         toast.classList.add('hide');
         toast.addEventListener('animationend', () => toast.remove());
     }, 3200);
 }
 
+// Formats a YYYY-MM-DD date string into "Month Day, Year"
 function formatBirthdate(isoDate) {
     if (!isoDate) return 'Not set';
     const [year, month, day] = isoDate.split('-');
@@ -64,6 +76,7 @@ function formatBirthdate(isoDate) {
     return dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
+// Formats membership date from member_since or created_at
 function formatMemberSince(user) {
     if (user?.member_since) {
         return `Member Since: ${user.member_since}`;
@@ -75,29 +88,36 @@ function formatMemberSince(user) {
     return 'Member Since: —';
 }
 
+// Updates all profile fields, names, join date, and avatars in the UI
 function renderUser(user) {
     currentUser = user;
-    const fullName = `${user.first_name} ${user.last_name}`.trim();
+    const firstName = user.first_name || '';
+    const lastName = user.last_name || '';
+    const fullName = `${firstName} ${lastName}`.trim() || user.username || 'User';
 
-    dispFirstName.textContent = user.first_name;
-    dispLastName.textContent = user.last_name;
-    dispUsername.textContent = user.username;
-    dispEmail.textContent = user.email;
+    // Fill read-only Account Details boxes
+    dispFirstName.textContent = firstName || '—';
+    dispLastName.textContent = lastName || '—';
+    dispUsername.textContent = user.username || '—';
+    dispEmail.textContent = user.email || '—';
     dispBirthdate.textContent = formatBirthdate(user.birthdate);
 
+    // Fill profile card name, header name, and join date
     profileCardName.textContent = fullName;
     headerUserName.textContent = fullName;
     if (memberSinceText) {
         memberSinceText.textContent = formatMemberSince(user);
     }
 
-    const initials = `${user.first_name?.[0] || ''}${user.last_name?.[0] || ''}`.toUpperCase() || 'U';
+    // Fall back to an initials avatar when user.avatar_url is empty
+    const initials = `${firstName[0] || ''}${lastName[0] || ''}`.toUpperCase() || 'U';
     const fallbackAvatar = `https://placehold.co/200x200/F4DAFF/794A98?text=${initials}`;
     const avatarSrc = user.avatar_url || fallbackAvatar;
     profileCardAvatar.src = avatarSrc;
     headerUserAvatar.src = avatarSrc;
 }
 
+// Loads the current user from /api/me, or redirects to index.html if logged out (401)
 async function loadProfile() {
     try {
         const res = await fetch('/api/me');
@@ -114,9 +134,10 @@ async function loadProfile() {
     }
 }
 
+// Fetch profile data once initial HTML is parsed
 document.addEventListener('DOMContentLoaded', loadProfile);
 
-// Show/hide password fields via eye button
+// Toggles password inputs between masked ('password') and plain text ('text')
 document.querySelectorAll('.toggle-password-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
         const input = document.getElementById(btn.dataset.target);
@@ -128,7 +149,7 @@ document.querySelectorAll('.toggle-password-btn').forEach((btn) => {
     });
 });
 
-// Profile Picture Upload Handler
+// Uploads selected avatar image to /api/profile/avatar
 avatarFileInput.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -148,6 +169,7 @@ avatarFileInput.addEventListener('change', async (e) => {
             return;
         }
 
+        // Update cached user and both avatar images on screen
         if (currentUser && data.avatar_url) {
             currentUser.avatar_url = data.avatar_url;
         }
@@ -158,16 +180,19 @@ avatarFileInput.addEventListener('change', async (e) => {
         console.error(err);
         showToast('Network error while uploading picture.', 'error');
     } finally {
+        // Reset file input so re-selecting the same file still triggers change
         avatarFileInput.value = '';
     }
 });
 
+// Closes all modals
 function closeAllModals() {
     editModal.classList.remove('active');
     passwordModal.classList.remove('active');
     logoutModal.classList.remove('active');
 }
 
+// Opens Edit Profile modal and populates inputs with currentUser values
 openEditBtn.addEventListener('click', () => {
     closeAllModals();
     if (currentUser) {
@@ -180,16 +205,19 @@ openEditBtn.addEventListener('click', () => {
     editModal.classList.add('active');
 });
 
+// Opens Change Password modal
 openPasswordBtn.addEventListener('click', () => {
     closeAllModals();
     passwordModal.classList.add('active');
 });
 
+// Opens Logout confirmation modal
 openLogoutBtn.addEventListener('click', () => {
     closeAllModals();
     logoutModal.classList.add('active');
 });
 
+// Modal close and cancel button listeners
 closeEditBtn.addEventListener('click', closeAllModals);
 cancelEditBtn.addEventListener('click', closeAllModals);
 closePasswordBtn.addEventListener('click', closeAllModals);
@@ -197,16 +225,19 @@ cancelPasswordBtn.addEventListener('click', closeAllModals);
 closeLogoutBtn.addEventListener('click', closeAllModals);
 cancelLogoutBtn.addEventListener('click', closeAllModals);
 
+// Closes open modal when clicking outside .modal-card onto the overlay backdrop
 window.addEventListener('click', (e) => {
     if (e.target === editModal || e.target === passwordModal || e.target === logoutModal) {
         closeAllModals();
     }
 });
 
+// Closes open modal on Escape key press
 window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAllModals();
 });
 
+// Submits updated profile fields via PUT /api/profile
 document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -240,6 +271,7 @@ document.getElementById('editProfileForm').addEventListener('submit', async (e) 
     }
 });
 
+// Validates password strength (8+ chars, uppercase, lowercase, digit, special char)
 function isStrongPassword(password) {
     return (
         password.length >= 8 &&
@@ -250,17 +282,20 @@ function isStrongPassword(password) {
     );
 }
 
+// Validates and submits password change via PUT /api/profile/password
 document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const currentPassword = document.getElementById('currentPassword').value;
     const newPassword = document.getElementById('newPassword').value;
     const confirmPassword = document.getElementById('confirmPassword').value;
 
+    // Check password complexity before sending request
     if (!isStrongPassword(newPassword)) {
         showToast('Password must be 8+ chars with uppercase, lowercase, a number, and a special character.', 'error');
         return;
     }
 
+    // Make sure new and confirm password match
     if (newPassword !== confirmPassword) {
         showToast('New passwords do not match.', 'error');
         return;
@@ -288,6 +323,7 @@ document.getElementById('changePasswordForm').addEventListener('submit', async (
     }
 });
 
+// Calls /api/logout and sends user back to index.html
 confirmLogoutBtn.addEventListener('click', async () => {
     try {
         await fetch('/api/logout', { method: 'POST' });
