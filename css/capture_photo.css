@@ -303,7 +303,8 @@ body {
     left: 0;
 }
 
-.camera-video.mirrored {
+.camera-video {
+    -webkit-transform: scaleX(-1);
     transform: scaleX(-1);
 }
 .camera-canvas.hidden {

@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let mediaStream = null;
     let capturedDataUrl = null;
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     // ========================================
     // EMOTION CATEGORIES
@@ -139,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             webcamVideo.srcObject = mediaStream;
-            webcamVideo.classList.toggle('mirrored', isMobile);
 
             statusDot.className = 'status-dot';
             statusText.textContent = 'Camera Active';
@@ -179,10 +177,8 @@ document.addEventListener('DOMContentLoaded', () => {
         photoCanvas.height = webcamVideo.videoHeight || 480;
 
         ctx.save();
-        if (webcamVideo.classList.contains('mirrored')) {
-            ctx.translate(photoCanvas.width, 0);
-            ctx.scale(-1, 1);
-        }
+        ctx.translate(photoCanvas.width, 0);
+        ctx.scale(-1, 1);
         ctx.drawImage(
             webcamVideo,
             0,
